@@ -1,0 +1,11 @@
+#For FastAPI
+fastapi
+uvicorn
+python-dotenv
+python-multipart
+
+#For Validation
+pydantic[email]
+
+#For MogoDB
+pymongo
