@@ -13,6 +13,13 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
+    # Rate Limiting Configuration
+    LOGIN_RATE_LIMIT: str = "5/minute"
+    REGISTER_RATE_LIMIT: str = "3/minute"
+    FORGOT_PASSWORD_RATE_LIMIT: str = "3/hour"
+    RESET_PASSWORD_RATE_LIMIT: str = "5/hour"
+    DEFAULT_RATE_LIMIT: str = "30/minute"
+
     # API Key Configuration
     API_KEY: str
 

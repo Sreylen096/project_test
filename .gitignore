@@ -57,3 +57,6 @@ Desktop.ini
 # Uploads and generated storage
 storage/*
 !storage/.gitkeep
+
+#requirements.txt
+requirements.txt

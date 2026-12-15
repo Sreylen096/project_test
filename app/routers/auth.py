@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status, Request
 from pymongo.errors import DuplicateKeyError
 
 from app.config.mongodb import collections
@@ -10,6 +10,8 @@ from app.core.security import (
 )
 from app.requests.auth import LoginRequest, RegisterRequest
 from app.responses.user import UserResponse
+from app.config.settings import settings
+from app.core.rate_limit import limiter
 
 auth_router = APIRouter(tags=["Auth"], prefix="/api/v1/auth")
 
@@ -19,7 +21,8 @@ DUMMY_HASH = hash_password("dummy-password")
 
 
 @auth_router.post("/register", status_code=status.HTTP_201_CREATED, description="Register a new user")
-def register(user_data: RegisterRequest):
+@limiter.limit(settings.REGISTER_RATE_LIMIT)
+def register(request: Request, user_data: RegisterRequest):
     email = str(user_data.email).lower()
 
     # 1. Check whether email already exists
@@ -51,7 +54,8 @@ def register(user_data: RegisterRequest):
 
 
 @auth_router.post("/login")
-def login(credentials: LoginRequest):
+@limiter.limit(settings.LOGIN_RATE_LIMIT)
+def login(request: Request, credentials: LoginRequest):
     email = str(credentials.email).lower()
 
     # 1. Find user by email
