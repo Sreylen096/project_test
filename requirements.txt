@@ -1,11 +1,17 @@
-#For FastAPI
+# For FastAPI
 fastapi
-uvicorn
+uvicorn[standard]
 python-dotenv
 python-multipart
 
-#For Validation
+# For Validation
 pydantic[email]
+pydantic-settings
 
-#For MogoDB
+# For MongoDB
 pymongo
+
+# For Authentication & Security
+pwdlib[argon2]
+PyJWT
+email-validator

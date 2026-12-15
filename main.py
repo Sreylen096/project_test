@@ -1,9 +1,13 @@
 from fastapi import FastAPI
-from app.routers.contact import contact_router
-from dotenv import load_dotenv
+from contextlib import asynccontextmanager
 from fastapi.staticfiles import StaticFiles
+from app.config.mongodb import close_mongodb_connection
+from app.api.router import api_router
 
-load_dotenv('.env')
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    close_mongodb_connection()
 
 app = FastAPI(
     title='Contact IS API',
@@ -16,5 +20,5 @@ app = FastAPI(
     # openapi_url=None
     )
 app.mount("/storage", StaticFiles(directory="storage"), name="storage")
-app.include_router(contact_router)
+app.include_router(api_router)
 
