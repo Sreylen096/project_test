@@ -19,9 +19,11 @@ class Settings(BaseSettings):
     FORGOT_PASSWORD_RATE_LIMIT: str = "3/hour"
     RESET_PASSWORD_RATE_LIMIT: str = "5/hour"
     DEFAULT_RATE_LIMIT: str = "30/minute"
+    DOCS_SESSION_SECRET: str
 
     # API Key Configuration
     API_KEY: str
+    API_KEY_DOC: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -16,3 +16,5 @@ pwdlib[argon2]
 PyJWT
 email-validator
 slowapi
+itsdangerous
+jinja2
